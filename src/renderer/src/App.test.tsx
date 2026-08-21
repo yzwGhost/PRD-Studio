@@ -71,6 +71,32 @@ describe('App', () => {
     expect(screen.getByTestId('markdown-preview')).toHaveTextContent('- 模块名称：编辑设备')
   })
 
+  it('uses single-line inputs for names and types in repeatable sections', async () => {
+    render(<App />)
+
+    await userEvent.click(await screen.findByRole('menuitem', { name: '3. 子页面模块' }))
+    await userEvent.click(await screen.findByRole('button', { name: '新增子页面模块' }))
+    expect(screen.getByLabelText('模块名称').tagName).toBe('INPUT')
+    expect(screen.getByLabelText('模块类型').tagName).toBe('INPUT')
+    expect(screen.getByLabelText('业务用途').tagName).toBe('TEXTAREA')
+
+    await userEvent.click(await screen.findByRole('menuitem', { name: '4. 展示内容' }))
+    await userEvent.click(await screen.findByRole('button', { name: '新增展示区块' }))
+    expect(screen.getByLabelText('区块名称').tagName).toBe('INPUT')
+    expect(screen.getByLabelText('区块类型').tagName).toBe('INPUT')
+
+    await userEvent.click(await screen.findByRole('menuitem', { name: '5. 交互内容' }))
+    await userEvent.click(await screen.findByRole('button', { name: '新增交互条目' }))
+    expect(screen.getByLabelText('交互名称').tagName).toBe('INPUT')
+    expect(screen.getByLabelText('触发方式').tagName).toBe('INPUT')
+  })
+
+  it('keeps the responsive form at a usable minimum width', () => {
+    render(<App />)
+
+    expect(screen.getByTestId('prd-form')).toHaveStyle({ minWidth: '560px' })
+  })
+
   it('adds a request parameter table to an API item', async () => {
     render(<App />)
     await userEvent.click(await screen.findByRole('menuitem', { name: '7. 接口信息' }))

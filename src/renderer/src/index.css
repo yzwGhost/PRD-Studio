@@ -13,7 +13,7 @@ html, body, #root { width: 100%; height: 100%; margin: 0; }
 .preview-pane { flex: 1 1 0; background: #101828; }
 .splitter { position: relative; z-index: 1; flex: 0 0 8px; width: 8px; cursor: col-resize; background: #eef0f4; transition: background 160ms ease; }
 .splitter:hover, .splitter:active { background: #1677ff; }
-.form { max-width: 920px; padding: 30px 36px 56px; margin: 0 auto; }
+.form { width: 100%; max-width: 920px; padding: 30px 36px 56px; margin: 0 auto; }
 .form h1 { margin: 0 0 24px; color: #172b4d; font-size: 24px; }
 .form .ant-card { box-shadow: 0 2px 8px rgb(15 23 42 / 4%); }
 .form .ant-card .ant-form-item:last-child { margin-bottom: 0; }
